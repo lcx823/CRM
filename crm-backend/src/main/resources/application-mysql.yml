@@ -1,0 +1,41 @@
+# 生产/答辩演示环境：MySQL 8.0 主从双数据源 + Redis
+# 使用方式：mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+# 真机演示读写分离时，将 slave.url 指向从库（如 3307 端口）；单机演示保持同库即可。
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      strict: false
+      datasource:
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/crm?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USER:root}
+          password: ${MYSQL_PASSWORD:root}
+          hikari:
+            maximum-pool-size: 10
+            minimum-idle: 2
+        slave:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/crm?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+          username: ${MYSQL_USER:root}
+          password: ${MYSQL_PASSWORD:root}
+          hikari:
+            maximum-pool-size: 10
+            minimum-idle: 2
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      encoding: UTF-8
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 3s
+    lettuce:
+      pool:
+        max-active: 8
+
+crm:
+  redis:
+    enabled: true
