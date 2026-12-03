@@ -1,0 +1,37 @@
+# build outputs
+crm-backend/target/
+crm-frontend/dist/
+crm-frontend/node_modules/
+crm-backend/data/
+crm-backend/backend.log
+_build/node_modules/
+_tools/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+~$*
+
+# logs & local runtime data
+*.log
+
+# workspace / temp / tool caches
+.workbuddy/
+_assess_tmp/
+_build/
+
+# course submission bundles (duplicated copies, large binaries)
+第14组_软件工程综合实践R_提交材料/
+第16组_提交材料/
+软件工程综合实践R-SJ004106课程考核/
+第14组_软件工程综合实践R_提交材料.zip
+
+# large local-only docs (PDF/PPTX versions live under docs/)
+CRM客户管理系统项目技术文档-v1.0.docx
+CRM客户管理系统项目技术文档.docx
+SJ004106+软件工程综合实践R-教学大纲.doc
